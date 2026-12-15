@@ -4,14 +4,34 @@
 <h1>Common Cyber Threats</h1>
 <p>Recognize common online attacks and understand how they affect you.</p>
 
+<form method="GET">
+    <input type="text" name="search"
+           placeholder="Search threats..."
+           value="{{ search }}">
+
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for category in categories %}
+        <option value="{{ category.name }}"
+            {% if selected_category == category.name %}selected{% endif %}>
+            {{ category.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Search</button>
+    <a href="{% url 'threats' %}">Clear</a>
+</form>
+
 {% for threat in threats %}
 <div class="threat-card">
     <h2>{{ threat.name }}</h2>
-    <p>ID: {{ threat.id }}</p>
+    <p>ID: {{ threat.threat_id }}</p>
     <p>Category: {{ threat.category }}</p>
     <p>Severity: {{ threat.severity }}</p>
     <p>{{ threat.description }}</p>
     <p>Protection: {{ threat.protection }}</p>
+    <a href="{% url 'threat_detail' threat.threat_id %}">View Details</a>
 </div>
 {% empty %}
 <p>No threat data available.</p>

@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<h1>{{ threat.name }}</h1>
+
+<p>ID: {{ threat.threat_id }}</p>
+<p>Category: {{ threat.category }}</p>
+<p>Severity: {{ threat.severity }}</p>
+<p>{{ threat.description }}</p>
+<p>Protection: {{ threat.protection }}</p>
+
+<a href="{% url 'threats' %}">Back to Threats</a>
+
+{% endblock %}
